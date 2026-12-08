@@ -6,8 +6,6 @@ defmodule ClaudeCode.Adapter.ControlHandler do
   alias ClaudeCode.Hook.Registry, as: HookRegistry
   alias ClaudeCode.MCP.Router, as: MCPRouter
 
-  require Logger
-
   @spec handle_mcp_message(String.t(), map(), map()) :: map()
   def handle_mcp_message(server_name, jsonrpc, sdk_mcp_servers) do
     mcp_response =
