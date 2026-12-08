@@ -373,10 +373,7 @@ defmodule ClaudeCode.History do
 
     worktree_paths =
       if include_worktrees do
-        case Worktree.list_paths(canonical_dir) do
-          {:ok, paths} -> paths
-          _ -> []
-        end
+        Worktree.list_paths(canonical_dir)
       else
         []
       end
@@ -618,15 +615,10 @@ defmodule ClaudeCode.History do
   defp read_from_worktrees(directory, file_name, opts) do
     canonical_dir = canonicalize_path(directory)
 
-    case Worktree.list_paths(canonical_dir) do
-      {:ok, paths} ->
-        paths
-        |> Enum.reject(&(&1 == canonical_dir))
-        |> Enum.find_value(&try_read_from_worktree(&1, file_name, opts))
-
-      _ ->
-        nil
-    end
+    canonical_dir
+    |> Worktree.list_paths()
+    |> Enum.reject(&(&1 == canonical_dir))
+    |> Enum.find_value(&try_read_from_worktree(&1, file_name, opts))
   end
 
   defp try_read_from_worktree(wt_path, file_name, opts) do
